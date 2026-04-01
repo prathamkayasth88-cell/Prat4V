@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Commerce Career Guidance Pro</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+body{
+background:linear-gradient(135deg,#050f2c,#0d2c6c);
+color:#fff;
+transition:0.3s;
+}
+
+/* NAVBAR */
+nav{
+position:sticky;top:0;z-index:1000;
+display:flex;justify-content:space-between;
+padding:15px 40px;
+background:rgba(0,0,0,0.5);
+backdrop-filter:blur(12px);
+}
+nav .links a{
+margin:0 10px;color:#fff;text-decoration:none;position:relative
+}
+nav .links a::after{
+content:"";position:absolute;width:0;height:2px;background:#4db8ff;left:0;bottom:-5px;transition:.3s
+}
+nav .links a:hover::after{width:100%}
+
+/* HERO */
+.hero{text-align:center;padding:140px 20px}
+.hero h1{
+font-size:3.2rem;
+background:linear-gradient(to right,#4db8ff,#9ad6ff);
+-webkit-background-clip:text;color:transparent
+}
+.hero p{margin:20px 0;color:#cbd6ff}
+.btn{
+padding:12px 30px;border-radius:30px;
+background:linear-gradient(45deg,#4db8ff,#6ad1ff);
+border:none;font-weight:bold;cursor:pointer
+}
+.btn:hover{transform:scale(1.05);box-shadow:0 0 25px #4db8ff}
+
+/* CARDS */
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:25px;
+}
+.card{
+background:rgba(255,255,255,0.08);
+padding:25px;border-radius:20px;
+backdrop-filter:blur(15px);
+transition:.4s;
+cursor:pointer;
+box-shadow:0 10px 25px rgba(0,0,0,0.4);
+}
+.card:hover{transform:translateY(-12px) scale(1.05)}
+.hidden{display:none;margin-top:10px;color:#dbe3ff}
+
+/* SECTION */
+section{padding:80px 20px;max-width:1100px;margin:auto}
+
+/* TABLE */
+table{width:100%;border-collapse:collapse;margin-top:20px}
+th,td{padding:12px;text-align:center;border-bottom:1px solid rgba(255,255,255,0.2)}
+th{color:#4db8ff}
+
+/* TIMELINE */
+.timeline{border-left:3px solid #4db8ff;padding-left:20px}
+.timeline div{margin-bottom:20px}
+
+/* TOGGLE BUTTON */
+.toggle-mode{
+cursor:pointer;
+padding:6px 12px;
+border-radius:20px;
+background:#4db8ff;
+color:#000;
+font-size:0.8rem
+}
+
+/* LIGHT MODE */
+.light{
+background:#f4f7ff;
+color:#111;
+}
+.light nav{background:#ffffffcc}
+.light .card{background:#ffffff}
+.light .hidden{color:#333}
+
+/* ANIMATIONS */
+.fade{opacity:0;transform:translateY(30px);transition:.6s}
+.fade.show{opacity:1;transform:translateY(0)}
+
+footer{text-align:center;padding:20px;background:rgba(0,0,0,0.5)}
+</style>
+</head>
+
+<body>
+
+<nav>
+<div><strong>CommerceGuide</strong></div>
+<div class="links">
+<a href="#home">Home</a>
+<a href="#categories">Categories</a>
+<a href="#careers">Careers</a>
+<a href="#comparison">Comparison</a>
+<a href="#roadmap">Roadmap</a>
+<a href="#advice">Advice</a>
+</div>
+<div class="toggle-mode" onclick="toggleMode()">Mode</div>
+</nav>
+
+<section id="home" class="hero fade">
+<h1>Explore Your Future in Commerce</h1>
+<p>A complete roadmap after 12th</p>
+<button class="btn" onclick="scrollToSection('categories')">Start Exploring</button>
+</section>
+
+<section id="categories" class="fade">
+<h2>Career Categories</h2>
+<div class="cards">
+<div class="card">📊 Professional (CA, CS, CMA)</div>
+<div class="card">📈 Management (BBA, MBA)</div>
+<div class="card">🏦 Finance & Banking</div>
+<div class="card">🚀 Digital & Startup</div>
+</div>
+</section>
+
+<section id="careers" class="fade">
+<h2>Career Details</h2>
+<div class="cards">
+<div class="card" onclick="toggle(this)">
+<h3>Chartered Accountant</h3>
+<div class="hidden">₹6–15 LPA • Very Tough • High Respect</div>
+</div>
+<div class="card" onclick="toggle(this)">
+<h3>MBA</h3>
+<div class="hidden">₹6–20 LPA • Medium Difficulty • Corporate Growth</div>
+</div>
+<div class="card" onclick="toggle(this)">
+<h3>Banking</h3>
+<div class="hidden">Stable Career • Govt + Private Options</div>
+</div>
+<div class="card" onclick="toggle(this)">
+<h3>Digital Marketing</h3>
+<div class="hidden">High Growth • Skill Based • Freelance Friendly</div>
+</div>
+</div>
+</section>
+
+<section id="comparison" class="fade">
+<h2>Comparison</h2>
+<table>
+<tr><th>Career</th><th>Difficulty</th><th>Duration</th><th>Growth</th></tr>
+<tr><td>CA</td><td>Very High</td><td>5 yrs</td><td>Excellent</td></tr>
+<tr><td>MBA</td><td>Medium</td><td>5 yrs</td><td>High</td></tr>
+<tr><td>Banking</td><td>Medium</td><td>3 yrs</td><td>Stable</td></tr>
+</table>
+</section>
+
+<section id="roadmap" class="fade">
+<h2>Roadmap</h2>
+<div class="timeline">
+<div><strong>Year 1:</strong> Explore options</div>
+<div><strong>Year 2:</strong> Skill building</div>
+<div><strong>Year 3:</strong> Internship</div>
+<div><strong>Year 4+:</strong> Specialization</div>
+</div>
+</section>
+
+<section id="advice" class="fade">
+<h2>Final Advice</h2>
+<p>Don’t follow the crowd. Build rare skills.</p>
+<p>Degrees open doors. Skills make money.</p>
+</section>
+
+<footer>
+Crafted with effort • Vanshika Barot 💙
+</footer>
+
+<script>
+function scrollToSection(id){
+document.getElementById(id).scrollIntoView({behavior:'smooth'});
+}
+
+function toggle(card){
+let content = card.querySelector('.hidden');
+content.classList.toggle('hidden');
+}
+
+function toggleMode(){
+document.body.classList.toggle('light');
+}
+
+const observer = new IntersectionObserver(entries=>{
+entries.forEach(entry=>{
+if(entry.isIntersecting){
+entry.target.classList.add('show');
+}
+});
+});
+
+document.querySelectorAll('.fade').forEach(el=>observer.observe(el));
+</script>
+
+</body>
+</html>
